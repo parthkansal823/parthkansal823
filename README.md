@@ -11,7 +11,6 @@ I care about measured results: baselines, ablations, confidence intervals, CI on
 [![Resume](https://img.shields.io/badge/Resume-View-4285F4?logo=readdotcv&logoColor=white)](https://parthkansal823.github.io/resume/)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-kpartha238-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kpartha238/)
 [![Email](https://img.shields.io/badge/Email-parth.kansal823%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:parth.kansal823@gmail.com)
-[![LeetCode](https://img.shields.io/badge/LeetCode-460%2B%20solved-FFA116?logo=leetcode&logoColor=white)](https://leetcode.com/u/user-23Apk/)
 
 📬 Open to **SDE, AI and data roles & internships** · graduating 2027
 
