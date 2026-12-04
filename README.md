@@ -1,60 +1,93 @@
 # Hi, I'm Parth Kansal 👋
 
-**AI/ML Engineer** · Full-Stack Builder · India  
-🎓 B.E. Computer Science (Information Security, IBM) · Chandigarh University · 2027
+**Software Engineer** · AI · Security · Full-Stack · Mohali, India  
+🎓 B.E. CSE (Hons.), Information Security (IBM) · Chandigarh University · 2023–2027 · CGPA 8.24
 
-I build AI-first systems end to end — from data collection and model training to the backend, the dashboard, and the tests that prove it works. Lately that means **ML inside real systems**: a learned query optimizer that steers PostgreSQL, a deception layer that catches web attackers, and a crisis-response network that triages alerts in 11 languages.
+I build systems end to end — the data, the model, the backend, the dashboard and the tests that prove it works. Lately that means **ML and security inside real systems**: a learned query optimizer that made PostgreSQL 3.8× faster on held-out benchmark queries, a deception layer that catches web attackers by the bait they take, and a crisis-response network that triages alerts in 11 languages.
 
 I care about measured results: baselines, ablations, confidence intervals, CI on every push, and writing down what *didn't* work.
 
-[![Email](https://img.shields.io/badge/Email-parth.kansal823%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:parth.kansal823@gmail.com)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-kpartha238-0A66C2?logo=linkedin&logoColor=white)](https://linkedin.com/in/kpartha238)
 [![Portfolio](https://img.shields.io/badge/Portfolio-parthkansal823.github.io-111111?logo=githubpages&logoColor=white)](https://parthkansal823.github.io/)
-[![AP-Resume](https://img.shields.io/badge/Resume-View-4285F4?logo=googledocs&logoColor=white)](https://drive.google.com/file/d/1Wim_jUUwaUm3rweTAiguGu_Yoph3PpjQ/view?usp=sharing)
+[![Resume](https://img.shields.io/badge/Resume-View-4285F4?logo=readdotcv&logoColor=white)](https://parthkansal823.github.io/resume/)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-kpartha238-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/kpartha238/)
+[![Email](https://img.shields.io/badge/Email-parth.kansal823%40gmail.com-D14836?logo=gmail&logoColor=white)](mailto:parth.kansal823@gmail.com)
+[![LeetCode](https://img.shields.io/badge/LeetCode-460%2B%20solved-FFA116?logo=leetcode&logoColor=white)](https://leetcode.com/u/user-23Apk/)
 
-📬 Open to **AI/ML + SWE roles (2026–27)**
+📬 Open to **SDE, AI and data roles & internships** · graduating 2027
+
+---
+
+## 📄 Research
+
+| Paper | Status | Code |
+|---|---|---|
+| **Pricing Deception: Deciding When a Web Attack Detector Should Probe** · [paper](https://drive.google.com/file/d/1JI3W2vpohE4XugxnRefmaIX2gtqSEv4N/view) | ITI 2026 | [Active-Deception-Framework](https://github.com/parthkansal823/Active-Deception-Framework) |
+| **When the Instrument Is the Defect: Silent Measurement Failures in a Learned Query Optimizer** | IEEE manuscript | [DB_QueryOptimizer](https://github.com/parthkansal823/DB_QueryOptimizer) |
+| **Models Advise, Humans Decide: Evaluating Adaptive Access Control for Zero Trust** | IEEE manuscript | [AccessJury](https://github.com/parthkansal823/AccessJury) |
+| **LLM Red-Team Agents vs. Real Bots: Do Synthetic Honeypot Sessions Transfer?** · with Keshav | IEEE manuscript | [honeypot-sim2real](https://github.com/parthkansal823/honeypot-sim2real) |
 
 ---
 
 ## 🚀 Featured Work
 
-### 🛡️ [Active Deception Framework for Web Attack Detection](https://github.com/parthkansal823/FinalYearProject-Deception)
-*Final-year team project at Chandigarh University · research paper in progress.* A reverse proxy that, when unsure about a visitor, plants invisible bait in responses — a fake SQL error, an unused JSON field, a hint at a deprecated endpoint. Real users never see it; attackers who act on it identify themselves and are silently moved into a state-consistent decoy copy of the site where everything they do is recorded.
-- Attack recall **0.889 → 0.943** over the passive baseline across 99 paired seeds (McNemar p ≈ 10⁻⁹⁵), with **0 of 7,920** benign sessions diverted
-- Decoy environment with **0.00% contradictions** over 286 consistency probes; tested against scripted, browser-driven and LLM-agent attackers
-- Append-only hash-chained logging, per-component fail-open, frozen model manifest, **371 tests**
+### 🧠 [Learned Query Optimizer](https://github.com/parthkansal823/DB_QueryOptimizer) · [write-up](https://parthkansal823.github.io/work/learned-query-optimizer/)
+An ML layer on top of PostgreSQL that tries alternative join plans, times each one for real and learns which plan wins for each query — and steps back to PostgreSQL's own plan when it isn't confident.
+- On 8 held-out Join Order Benchmark queries (IMDB, 74M rows), total runtime fell from **21.7 s to 5.7 s — 3.8× faster**; JOB 17c alone went from 21.6 s to 2.0 s
+- A conformal safety gate and a regression guard, so an unsure model never makes a query slower
+- **1,414 tests** in CI, 18 of them against a live PostgreSQL 18 with `pg_hint_plan`
 
-`Python` `FastAPI` `scikit-learn` `PostgreSQL` `LLM agents` `Security`
+`Python` `FastAPI` `PostgreSQL 18` `LightGBM` `scikit-learn` `React` `Docker`
 
-### 🧠 [Learned Query Optimizer](https://github.com/parthkansal823/DB_QueryOptimizer)
-A learned plan-picking layer on top of PostgreSQL 18, in the spirit of Bao (SIGMOD '21). It generates ~20 alternative plans per query with `pg_hint_plan`, predicts latency and uncertainty with a bootstrapped LightGBM ensemble, and only deviates from PostgreSQL's own plan when it is confident the worst case is bounded.
-- Safety veto + per-query regression guard + conformally calibrated confidence gate; self-retraining champion/challenger loop with rollback
-- Points at **any PostgreSQL database**: discovers the schema, infers join keys, generates a workload from real data distributions, and trains — evaluated on the JOB/IMDB benchmark (21 tables, 74M rows)
-- React dashboard that explains every decision; **1,414 tests** in CI (including live-PostgreSQL integration tests)
+### 🛡️ [Active Deception Framework](https://github.com/parthkansal823/Active-Deception-Framework) · [try the demo](https://parthkansal823.github.io/probe/) · [write-up](https://parthkansal823.github.io/work/active-deception-framework/)
+My final-year project and the code behind the ITI 2026 paper. A reverse proxy that, when unsure about a visitor, slips invisible bait into responses — a fake database error, an unused JSON field — and moves anyone who acts on it into a consistent decoy copy of the site.
+- Recall rose from **0.889 to 0.943** over the passive baseline across 99 paired seeds (McNemar p = 1.9×10⁻⁹⁵)
+- **0 of 7,920** benign sessions diverted; decoys held **0.00%** contradictions over 286 consistency probes
+- Covers SQL injection, IDOR and OTP bypass
 
-`Python` `FastAPI` `LightGBM` `PostgreSQL` `React` `Docker`
+`Python` `FastAPI` `Reverse proxy` `Deception` `Docker`
 
-### 🆘 [NeighbourAid — Hyperlocal Crisis & Help Network](https://github.com/parthkansal823/NeighbourAid)
-Real-time community crisis response for India. People report emergencies with text, GPS, photos or voice; alerts are triaged locally and pushed over WebSockets to skill-matched volunteers nearby.
-- In-process multilingual triage across **11 languages** — **95%** accuracy on a labelled set, **17/17** on critical alerts, no API key or per-alert cost
-- Composite verification score from community witnesses, corroborating reports, live weather and photo evidence
-- 11-language UI, installable PWA with an offline alert queue, live map, volunteer trust scores and live tracking
+### 🔐 [AccessJury](https://github.com/parthkansal823/AccessJury) · [write-up](https://parthkansal823.github.io/work/accessjury/)
+Zero-trust adaptive IAM: every request gets a calibrated risk score, anything uncertain goes to a jury of human reviewers, and every grant is timed, logged and revocable.
+- Risk model on real LANL enterprise authentication data — **14.3M events** processed, 3.9M held out — with conformal prediction sets
+- Passkeys, TOTP and recovery codes; a SHA-256 hash-chained audit trail with Merkle proofs; grants anchored on a Solidity registry
+- **495 automated checks** across the backend, SDKs, contracts, a live chain and the browser
 
-`Python` `FastAPI` `WebSockets` `React` `MongoDB` `PWA`
+`Python` `FastAPI` `React 19` `TypeScript` `Solidity` `Docker`
+
+### 🍯 [LLM Red-Team vs Real Attackers](https://github.com/parthkansal823/honeypot-sim2real) · [write-up](https://parthkansal823.github.io/work/honeypot-sim2real/)
+Can you train an attack detector on traffic from AI attacker agents instead of real intruders? LLM attackers worked a Cowrie SSH honeypot one command at a time, and their sessions were measured against **76,785 real ones**. So far, the answer is no.
+- Trained on real sessions, a classifier scored 0.983 macro-F1 on real traffic; trained on synthetic sessions, **0.205**
+- The agents went for credentials in 97.5% of sessions; real bots did in 1.2%
+- Every label checked by two blind annotators (Cohen's κ = 0.898)
+
+`Python` `Cowrie` `Paramiko` `LLM agents` `scikit-learn`
 
 ---
 
-## 🌐 Full-Stack Products
+## 🌐 Products
 
-### 💻 [CodeChatter](https://github.com/parthkansal823/CodeChatter)
-Collaborative coding workspace: shared rooms with live presence and cursors, a Monaco editor with file tree and in-room terminal, runnable starter projects (DSA practice in 15 languages), WebRTC video calls and screen sharing, two-way GitHub sync, and optional Gemini-powered AI help. JWT auth with email OTP plus Google/GitHub OAuth.
+### 🏪 [IntelliInventory](https://github.com/parthkansal823/IntelliInventory) · [write-up](https://parthkansal823.github.io/work/intelliinventory/)
+Inventory, GST billing and udhaar khata for a kirana store, with an AI copilot you can ask *“aaj ki sale kitni hui?”* in Hinglish. It runs free and local, and anything that changes stock waits for a person to approve it.
+- A GST bill in 3 steps, UPI QR collection, WhatsApp udhaar reminders, in English or हिंदी
+- The copilot delegates to 4 specialist agents over **28 typed tools**; the same registry backs an MCP server
+- Festival-aware Holt-Winters forecasts draft reorders, and a 300-run Monte-Carlo simulator stress-tests the policy
 
-`React` `FastAPI` `WebSockets` `WebRTC` `MongoDB` `Gemini`
+`Python` `FastAPI` `React 19` `TypeScript` `MCP` `Ollama` `PostgreSQL`
 
-### 📅 [shopper](https://github.com/parthkansal823/shopper) · [Live demo](https://shopper-ap823.netlify.app)
-Calendly / Cal.com-style scheduling platform. Hosts publish booking pages, invitees pick a slot and verify their email, and the whole lifecycle — confirmations, reminders, reschedules, cancellations — runs itself, with Google Calendar, Gmail API and webhook integrations. 82 tests in CI; deployed on Netlify + Render.
+### 💻 [CodeChatter](https://github.com/parthkansal823/CodeChatter) · [write-up](https://parthkansal823.github.io/work/code-chatter/)
+A collaborative IDE in the browser: everyone in a room edits the same files live and runs them in the room's own locked-down sandbox.
+- Code runs in **31 languages**, each room in its own container or Kubernetes pod with no internet access
+- **5 one-click databases** per room — PostgreSQL, MySQL, MariaDB, MongoDB and Redis
+- Edits merge through a Yjs CRDT with live cursors and follow mode
 
-`React` `FastAPI` `MongoDB Atlas` `Google APIs`
+`TypeScript` `Next.js` `NestJS` `Yjs` `PostgreSQL` `Docker` `Kubernetes`
+
+### 🆘 [NeighbourAid](https://github.com/parthkansal823/NeighbourAid) · [live demo](https://neighbouraid-demo.kansalp-parth.workers.dev/) · [write-up](https://parthkansal823.github.io/work/neighbouraid/)
+Hyperlocal crisis response: alerts reach volunteers within 5 km in real time, with volunteer matching and live tracking on a map.
+- Triage in **11 languages** scores **95%** on its labelled test set and catches **17/17** critical reports, at 0.06 ms a report with no model to run
+- Guided voice reporting and an offline queue; the web app and an Android build share 13 routes
+
+`React` `FastAPI` `MongoDB` `WebSockets` `llama.cpp` `Capacitor`
 
 ---
 
@@ -62,9 +95,10 @@ Calendly / Cal.com-style scheduling platform. Hosts publish booking pages, invit
 
 | Project | What it is | Stack |
 |---|---|---|
-| **[Adaptive_IAM](https://github.com/parthkansal823/Adaptive_IAM)** | Adaptive identity and access management with risk-based dynamic MFA, LLM-based authorization and blockchain-assisted trust (joint major project) | `Next.js` `FastAPI` `PostgreSQL` `Redis` `Blockchain` |
-| **[System Log Analyzer & Anomaly Detector](https://github.com/parthkansal823/System-Log-Analyzer-Anomaly-Detector)** | Real-time log monitor with three anomaly detectors (sliding window, keyword frequency, source burst), file-watch mode and generated reports | `C++17` `OOP` |
-| **[Diabetes Prediction](https://github.com/parthkansal823/Diabetes-Prediction-using-Soft-Computing)** | Pima Indians dataset: EDA, missing-value handling, SMOTE for class imbalance and a grid-search-tuned Random Forest (~77% accuracy) | `Python` `scikit-learn` `Jupyter` |
+| **[Shopper](https://github.com/parthkansal823/shopper)** · [live](https://shopper-ap823.netlify.app/) | Calendly-style booking with OTP-confirmed slots, reminders and reschedules; a month view cut from ~154 database queries to 5 | `React` `FastAPI` `MongoDB Atlas` `Google Calendar API` |
+| **[System Log Analyzer](https://github.com/parthkansal823/System-Log-Analyzer-Anomaly-Detector)** | Real-time log anomaly detector: 3 pluggable strategies, O(n) sliding-window detection | `C++17` `STL` `CMake` |
+| **[FocusFlow](https://github.com/parthkansal823/FocusFlow)** · [Edge add-on](https://microsoftedge.microsoft.com/addons/detail/glacmadplmgfnkgideemeebnhjgddgbo) | Study-mode browser extension: blocks Shorts and Reels, and checks unknown pages with a local AI model | `JavaScript` `Manifest V3` `Ollama` |
+| **[Diabetes Prediction](https://github.com/parthkansal823/Diabetes-Prediction-using-Soft-Computing)** | IIT Ropar summer school: a tuned Random Forest at 77% accuracy and 72% recall on the Pima dataset | `Python` `scikit-learn` `pandas` |
 
 ---
 
@@ -72,22 +106,31 @@ Calendly / Cal.com-style scheduling platform. Hosts publish booking pages, invit
 
 | Domain | Stack |
 |---|---|
-| **Languages** | Python · JavaScript · C/C++ · SQL · Java |
-| **AI / ML** | PyTorch · scikit-learn · LightGBM · NumPy · Pandas · Jupyter · Gemini API |
-| **Backend** | FastAPI · Node.js · Express · REST · WebSockets · WebRTC |
-| **Frontend** | React · Next.js · Vite · Tailwind CSS · Recharts · Leaflet |
-| **Data** | PostgreSQL · MongoDB · Redis |
-| **Tooling & Cloud** | Git · GitHub Actions · Docker · Linux · pytest · Vitest · Netlify · Render |
+| **Languages** | Python · C/C++ · Java · JavaScript · TypeScript · SQL |
+| **AI / ML** | PyTorch · TensorFlow · scikit-learn · LightGBM · NLP · LLMs · RAG · AI agents · MCP |
+| **Backend** | FastAPI · NestJS · REST · WebSockets |
+| **Frontend** | React · Next.js · Tailwind CSS |
+| **Data** | PostgreSQL · MongoDB · MySQL · Redis |
+| **Cloud & DevOps** | Microsoft Azure · Docker · Kubernetes · GitHub Actions · Linux |
+| **Testing** | Pytest · Postman · CI on every push |
+
+---
+
+## 🏅 Experience & Credentials
+
+- **IIT Ropar** — Summer School Intern, May–July 2024: diabetes prediction with soft computing on real medical data
+- **Certifications** — ISC2 Certified in Cybersecurity (CC) · Microsoft Azure Fundamentals (AZ-900) · Cisco Networking Essentials · IBM RDBMS
+- **Achievements** — Top 10 finalist, E-Suraksha Hackathon · 460+ LeetCode problems · HackerRank 6★ C++, 5★ Problem Solving · IIT Madras BS Foundation Level (Data Science)
 
 ---
 
 ## 🔬 Current Focus
 
-- **ML for systems** — learned query optimization, uncertainty estimation, and knowing when a model should *not* act
-- **AI security** — active deception, attack detection, and evaluating defences against LLM-driven attackers
-- **LLM systems** — transformers, attention, agents, and practical fine-tuning
-- **Engineering fundamentals** — DSA, system design, testing, and shipping end-to-end products
+- **ML for systems** — learned query optimization, uncertainty, and knowing when a model should *not* act
+- **AI security** — active deception, attack detection, and testing defences against LLM-driven attackers
+- **Zero-trust identity** — risk models that advise, and people who decide
+- **Engineering fundamentals** — DSA, system design, testing, and shipping end to end
 
 ---
 
-I'm looking for high-growth teams building AI-native products and intelligent systems — software that creates measurable value. Say hi at [parth.kansal823@gmail.com](mailto:parth.kansal823@gmail.com).
+I'm looking for teams building AI-native products and dependable systems. Say hi at [parth.kansal823@gmail.com](mailto:parth.kansal823@gmail.com).
