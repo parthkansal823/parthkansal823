@@ -47,7 +47,7 @@ My final-year project and the code behind the ITI 2026 paper. A reverse proxy th
 `Python` `FastAPI` `Reverse proxy` `Deception` `Docker`
 
 ### 🔐 [AccessJury](https://github.com/parthkansal823/AccessJury) · [write-up](https://parthkansal823.github.io/work/accessjury/)
-Zero-trust adaptive IAM: every request gets a calibrated risk score, anything uncertain goes to a jury of human reviewers, and every grant is timed, logged and revocable.
+Zero-trust adaptive IAM where the model only advises: every request gets a calibrated risk score, anything uncertain goes to a jury of human reviewers, and every grant is timed, logged and revocable. A joint major project.
 - Risk model on real LANL enterprise authentication data — **14.3M events** processed, 3.9M held out — with conformal prediction sets
 - Passkeys, TOTP and recovery codes; a SHA-256 hash-chained audit trail with Merkle proofs; grants anchored on a Solidity registry
 - **495 automated checks** across the backend, SDKs, contracts, a live chain and the browser
