@@ -3,7 +3,7 @@
 **AI/ML Engineer** · Full-Stack Builder · India  
 🎓 B.E. Computer Science (Information Security, IBM) · Chandigarh University · 2027
 
-I build AI-first systems end to end — from data collection and model training to the backend, the dashboard, and the tests that prove it works. Lately that means **ML inside real systems**: a learned query optimizer that steers PostgreSQL, a deception layer that catches web attackers, and a crisis-response network that triages alerts in 8 Indian languages.
+I build AI-first systems end to end — from data collection and model training to the backend, the dashboard, and the tests that prove it works. Lately that means **ML inside real systems**: a learned query optimizer that steers PostgreSQL, a deception layer that catches web attackers, and a crisis-response network that triages alerts in 11 languages.
 
 I care about measured results: baselines, ablations, confidence intervals, CI on every push, and writing down what *didn't* work.
 
@@ -36,7 +36,7 @@ A learned plan-picking layer on top of PostgreSQL 18, in the spirit of Bao (SIGM
 
 ### 🆘 [NeighbourAid — Hyperlocal Crisis & Help Network](https://github.com/parthkansal823/NeighbourAid)
 Real-time community crisis response for India. People report emergencies with text, GPS, photos or voice; alerts are triaged locally and pushed over WebSockets to skill-matched volunteers nearby.
-- In-process multilingual triage across **8 Indian languages** — **90%** accuracy on a labelled set, **17/17** on critical alerts, no API key or per-alert cost
+- In-process multilingual triage across **11 languages** — **95%** accuracy on a labelled set, **17/17** on critical alerts, no API key or per-alert cost
 - Composite verification score from community witnesses, corroborating reports, live weather and photo evidence
 - 11-language UI, installable PWA with an offline alert queue, live map, volunteer trust scores and live tracking
 
